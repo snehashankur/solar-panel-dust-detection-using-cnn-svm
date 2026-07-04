@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #console {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>JavaScript Null Reference Test</h1>
+        
+        <div class="test-section">
+            <h3>Test Results</h3>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Console Output</h3>
+            <div id="console"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test Actions</h3>
+            <button onclick="testNullChecks()">Test Null Checks</button>
+            <button onclick="testLocalStorage()">Test LocalStorage</button>
+            <button onclick="testChartFunctions()">Test Chart Functions</button>
+            <button onclick="clearConsole()">Clear Console</button>
+        </div>
+    </div>
+
+    <script>
+        // Override console methods to capture output
+        const originalConsole = {
+            log: console.log,
+            error: console.error,
+            warn: console.warn
+        };
+        
+        const consoleDiv = document.getElementById('console');
+        
+        function addToConsole(type, ...args) {
+            const timestamp = new Date().toLocaleTimeString();
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            consoleDiv.textContent += `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+        
+        console.log = (...args) => {
+            originalConsole.log(...args);
+            addToConsole('log', ...args);
+        };
+        
+        console.error = (...args) => {
+            originalConsole.error(...args);
+            addToConsole('error', ...args);
+        };
+        
+        console.warn = (...args) => {
+            originalConsole.warn(...args);
+            addToConsole('warn', ...args);
+        };
+        
+        // Global error handler
+        window.addEventListener('error', (event) => {
+            console.error('Global error caught:', event.error);
+            addTestResult('Global error handler', 'error', `Error: ${event.error?.message}`);
+        });
+        
+        // Global unhandled promise rejection handler
+        window.addEventListener('unhandledrejection', (event) => {
+            console.error('Unhandled promise rejection:', event.reason);
+            addTestResult('Promise rejection handler', 'error', `Rejection: ${event.reason}`);
+            event.preventDefault();
+        });
+        
+        function addTestResult(testName, type, message) {
+            const resultsDiv = document.getElementById('testResults');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-section ${type}`;
+            resultDiv.innerHTML = `<strong>${testName}:</strong> ${message}`;
+            resultsDiv.appendChild(resultDiv);
+        }
+        
+        function testNullChecks() {
+            console.log('Testing null checks...');
+            
+            try {
+                // Test getElementById with non-existent elements
+                const nonExistentElement = document.getElementById('nonExistentElement');
+                if (nonExistentElement === null) {
+                    addTestResult('Null element check', 'success', 'Correctly handled null element');
+                }
+                
+                // Test accessing properties on null
+                const testObj = null;
+                if (testObj && testObj.property) {
+                    addTestResult('Null object property access', 'error', 'Should not reach here');
+                } else {
+                    addTestResult('Null object property access', 'success', 'Correctly avoided null reference');
+                }
+                
+                // Test undefined values
+                const undefinedValue = undefined;
+                if (typeof undefinedValue === 'undefined') {
+                    addTestResult('Undefined value check', 'success', 'Correctly identified undefined value');
+                }
+                
+            } catch (error) {
+                addTestResult('Null checks', 'error', `Exception: ${error.message}`);
+            }
+        }
+        
+        function testLocalStorage() {
+            console.log('Testing localStorage...');
+            
+            try {
+                // Test safe localStorage access
+                const testData = safeGetLocalStorage('testKey', 'default');
+                if (testData === 'default') {
+                    addTestResult('Safe localStorage get', 'success', 'Correctly returned default value');
+                }
+                
+                // Test localStorage set
+                try {
+                    localStorage.setItem('testKey', JSON.stringify({test: 'data'}));
+                    addTestResult('LocalStorage set', 'success', 'Successfully set data');
+                } catch (error) {
+                    addTestResult('LocalStorage set', 'warning', `Storage error: ${error.message}`);
+                }
+                
+            } catch (error) {
+                addTestResult('LocalStorage test', 'error', `Exception: ${error.message}`);
+            }
+        }
+        
+        function testChartFunctions() {
+            console.log('Testing chart functions...');
+            
+            try {
+                // Test with null data
+                updateAdditionalData(null);
+                addTestResult('Chart update with null', 'success', 'Handled null data gracefully');
+                
+                // Test with invalid data
+                updateAdditionalData('invalid');
+                addTestResult('Chart update with invalid data', 'success', 'Handled invalid data gracefully');
+                
+                // Test with valid data
+                updateAdditionalData(50);
+                addTestResult('Chart update with valid data', 'success', 'Processed valid data');
+                
+            } catch (error) {
+                addTestResult('Chart functions', 'error', `Exception: ${error.message}`);
+            }
+        }
+        
+        function clearConsole() {
+            consoleDiv.textContent = '';
+            document.getElementById('testResults').innerHTML = '';
+        }
+        
+        // Mock functions for testing
+        function safeGetLocalStorage(key, defaultValue = []) {
+            try {
+                const item = localStorage.getItem(key);
+                return item ? JSON.parse(item) : defaultValue;
+            } catch (error) {
+                console.error('Error reading from localStorage:', error);
+                return defaultValue;
+            }
+        }
+        
+        function updateAdditionalData(dustiness) {
+            try {
+                // Update charts with new data
+                if (window.gaugeChart && typeof dustiness === 'number' && !isNaN(dustiness)) {
+                    window.gaugeChart.updateSeries([dustiness]);
+                }
+                
+                // Update trend chart
+                const history = getHistory();
+                if (window.trendChart && history && history.length > 0) {
+                    const dates = history.map(h => h.date).filter(date => date);
+                    const values = history.map(h => h.value).filter(value => typeof value === 'number' && !isNaN(value));
+                    if (dates.length > 0 && values.length > 0) {
+                        window.trendChart.updateOptions({
+                            xaxis: { categories: dates },
+                            series: [{ data: values }]
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating charts:', error);
+            }
+        }
+        
+        function getHistory() {
+            return [];
+        }
+        
+        // Run initial tests
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('JavaScript test page loaded');
+            testNullChecks();
+            testLocalStorage();
+        });
+    </script>
+</body>
+</html> 

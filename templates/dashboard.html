@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            transition: background 0.5s;
+        }
+        body.dark {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+        }
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            padding: 32px;
+            position: relative;
+            background-image: url('/static/images/nasa-Q1p7bh3SHj8-unsplash.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 0 0 100vw rgba(255,255,255,0.85) inset;
+            transition: background 0.5s;
+        }
+        body.dark .dashboard-container {
+            background: rgba(34,36,40,0.97);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .theme-switcher {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(67,206,162,0.18);
+            transition: background 0.3s, color 0.3s;
+        }
+        .theme-switcher:hover {
+            background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+        }
+        .section {
+            margin-bottom: 40px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(106,17,203,0.08);
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            padding: 18px 18px 8px 18px;
+            position: relative;
+            transition: background 0.5s;
+        }
+        body.dark .section {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+        }
+        .section h2 {
+            color: #2575fc;
+            margin-bottom: 16px;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        body.dark .section h2 {
+            color: #43cea2;
+        }
+        .toggle-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #fff;
+            color: #2575fc;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(67,206,162,0.10);
+            transition: background 0.3s, color 0.3s;
+        }
+        .toggle-btn:hover {
+            background: #2575fc;
+            color: #fff;
+        }
+        .card {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(67,206,162,0.08);
+            color: #fff;
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .card:hover {
+            box-shadow: 0 6px 24px rgba(106,17,203,0.18);
+            transform: translateY(-4px) scale(1.02);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .card img.icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(67,206,162,0.18);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 18px;
+            width: 100%;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.18);
+            border-radius: 10px;
+            padding: 18px 12px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(67,206,162,0.10);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .stat-card:hover {
+            box-shadow: 0 4px 16px rgba(37,117,252,0.18);
+            transform: scale(1.04);
+        }
+        .stat-icon {
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: #e0f7fa;
+            margin-bottom: 2px;
+        }
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            transition: color 0.3s;
+        }
+        .site-card {
+            background: rgba(255,255,255,0.18);
+            border-radius: 10px;
+            padding: 18px 12px;
+            text-align: left;
+            box-shadow: 0 1px 4px rgba(67,206,162,0.10);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .site-status {
+            font-weight: bold;
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 0.95rem;
+            margin-left: 8px;
+        }
+        .green { background: #27ae60; color: #fff; }
+        .yellow { background: #f1c40f; color: #fff; }
+        .red { background: #e74c3c; color: #fff; }
+        .powerbi-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(90deg, #43cea2 0%, #6a11cb 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 14px 32px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(67,206,162,0.18);
+            margin-top: 18px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .powerbi-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(106,17,203,0.28);
+        }
+        .pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 10px 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(255,81,47,0.18);
+            margin-top: 18px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-left: 18px;
+        }
+        .pdf-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(221,36,118,0.28);
+        }
+        .refresh-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(90deg, #43cea2 0%, #2575fc 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 10px 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(67,206,162,0.18);
+            margin-top: 18px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .refresh-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(67,206,162,0.28);
+        }
+        .collapsed { display: none !important; }
+        .date-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .date-range input[type="date"] {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1.5px solid #b3c6e0;
+            font-size: 1rem;
+        }
+        .live-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 18px;
+        }
+        .live-switch {
+            width: 40px;
+            height: 22px;
+            background: #b3c6e0;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .live-switch.active {
+            background: #43cea2;
+        }
+        .live-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: left 0.3s;
+        }
+        .live-switch.active .live-knob {
+            left: 20px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.45);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #fff;
+            color: #232526;
+            border-radius: 14px;
+            padding: 32px 40px;
+            min-width: 320px;
+            max-width: 90vw;
+            box-shadow: 0 4px 24px rgba(37,117,252,0.18);
+            text-align: center;
+        }
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            font-size: 1.5rem;
+            color: #2575fc;
+            cursor: pointer;
+        }
+        .note-area {
+            margin-top: 10px;
+            width: 100%;
+        }
+        .note-input {
+            width: 100%;
+            min-height: 36px;
+            border-radius: 6px;
+            border: 1.5px solid #b3c6e0;
+            padding: 6px 10px;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .note-btn {
+            background: linear-gradient(90deg, #43cea2 0%, #2575fc 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-bottom: 4px;
+            transition: background 0.3s;
+        }
+        .note-btn:hover {
+            background: linear-gradient(90deg, #2575fc 0%, #43cea2 100%);
+        }
+        .note-list {
+            margin-top: 4px;
+            font-size: 0.98rem;
+            color: #232526;
+        }
+        .note-item {
+            background: #e0eafc;
+            border-radius: 6px;
+            padding: 6px 10px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .note-delete {
+            color: #e74c3c;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+        .alert-bar {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 24px rgba(221,36,118,0.18);
+            display: none;
+            align-items: center;
+            gap: 16px;
+        }
+        .alert-bar .alert-close {
+            margin-left: 18px;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <button class="theme-switcher" onclick="toggleTheme()"><i class="fas fa-adjust"></i> Switch Theme</button>
+        <h1>Analytics Dashboard</h1>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:18px;">
+            <div class="date-range">
+                <label for="startDate">From:</label>
+                <input type="date" id="startDate">
+                <label for="endDate">To:</label>
+                <input type="date" id="endDate">
+            </div>
+            <button class="refresh-btn" onclick="refreshAll()"><i class="fas fa-sync-alt mr-2"></i>Refresh Data</button>
+            <button class="pdf-btn" onclick="downloadPDF()"><i class="fas fa-file-pdf mr-2"></i>Download as PDF</button>
+            <button class="powerbi-btn" onclick="exportCSV()"><i class="fas fa-file-csv mr-2"></i>Export CSV</button>
+            <div class="live-toggle">
+                <span style="font-size:1rem;">Live Mode</span>
+                <div class="live-switch" id="liveSwitch" onclick="toggleLive()"><div class="live-knob"></div></div>
+            </div>
+        </div>
+        <div class="alert-bar" id="alertBar">
+            <span id="alertMsg"></span>
+            <span class="alert-close" onclick="closeAlert()">&times;</span>
+        </div>
+        <div class="section" id="weather-section">
+            <button class="toggle-btn" onclick="toggleSection('weather-data')">Show/Hide</button>
+            <h2><i class="fas fa-cloud-sun icon"></i>Weather Conditions</h2>
+            <div class="card" id="weather-data"></div>
+            <div class="note-area">
+                <textarea class="note-input" id="note-weather" placeholder="Add a note..."></textarea>
+                <button class="note-btn" onclick="addNote('weather')">Add Note</button>
+                <div class="note-list" id="notes-weather"></div>
+            </div>
+        </div>
+        <div class="section" id="environment-section">
+            <button class="toggle-btn" onclick="toggleSection('environment-data')">Show/Hide</button>
+            <h2><i class="fas fa-leaf icon"></i>Environmental Impact</h2>
+            <div class="card" id="environment-data"></div>
+            <div class="note-area">
+                <textarea class="note-input" id="note-environment" placeholder="Add a note..."></textarea>
+                <button class="note-btn" onclick="addNote('environment')">Add Note</button>
+                <div class="note-list" id="notes-environment"></div>
+            </div>
+        </div>
+        <div class="section" id="financial-section">
+            <button class="toggle-btn" onclick="toggleSection('financial-data')">Show/Hide</button>
+            <h2><i class="fas fa-dollar-sign icon"></i>Financial Analytics</h2>
+            <div class="card" id="financial-data"></div>
+            <div class="note-area">
+                <textarea class="note-input" id="note-financial" placeholder="Add a note..."></textarea>
+                <button class="note-btn" onclick="addNote('financial')">Add Note</button>
+                <div class="note-list" id="notes-financial"></div>
+            </div>
+        </div>
+        <div class="section" id="iot-section">
+            <button class="toggle-btn" onclick="toggleSection('iot-data')">Show/Hide</button>
+            <h2><i class="fas fa-broadcast-tower icon"></i>IoT Monitoring</h2>
+            <div class="card" id="iot-data"></div>
+            <div class="note-area">
+                <textarea class="note-input" id="note-iot" placeholder="Add a note..."></textarea>
+                <button class="note-btn" onclick="addNote('iot')">Add Note</button>
+                <div class="note-list" id="notes-iot"></div>
+            </div>
+        </div>
+        <div class="section" id="multisite-section">
+            <button class="toggle-btn" onclick="toggleSection('multisite-data')">Show/Hide</button>
+            <h2><i class="fas fa-globe icon"></i>Multisite Management</h2>
+            <div class="card" id="multisite-data"></div>
+            <div class="note-area">
+                <textarea class="note-input" id="note-multisite" placeholder="Add a note..."></textarea>
+                <button class="note-btn" onclick="addNote('multisite')">Add Note</button>
+                <div class="note-list" id="notes-multisite"></div>
+            </div>
+        </div>
+        <div class="section" id="efficiency-chart-section">
+            <button class="toggle-btn" onclick="toggleSection('efficiencyChart')">Show/Hide</button>
+            <h2><i class="fas fa-tachometer-alt icon"></i>Efficiency Over Time</h2>
+            <div class="card" style="padding:0;background:linear-gradient(135deg,#f8fafc 0%,#e0eafc 100%);box-shadow:0 2px 12px rgba(37,117,252,0.10);border:1.5px solid #b3c6e0;">
+                <div id="efficiencyChart" style="width:100%;height:380px;"></div>
+            </div>
+        </div>
+        <div class="section" id="powerbi-section">
+            <button class="toggle-btn" onclick="toggleSection('powerbi-card')">Show/Hide</button>
+            <h2><i class="fas fa-chart-pie icon"></i>Power BI Analytics Dashboard <span class="animate-bounce">📊</span></h2>
+            <div class="card" id="powerbi-card" style="background:linear-gradient(135deg,#43cea2 0%,#6a11cb 100%);color:#fff;">
+                <div style="flex:1;min-width:260px;">
+                    <h3 style="font-size:1.3rem;font-weight:600;margin-bottom:0.5rem;">Solar Panel Analytics</h3>
+                    <p style="font-size:1.05rem;opacity:0.95;">Comprehensive business intelligence dashboard with advanced analytics, KPI tracking, and interactive visualizations for solar energy systems.</p>
+                    <ul style="margin-top:1rem;opacity:0.95;">
+                        <li style="margin-bottom:0.5rem;"><i class="fas fa-solar-panel mr-2"></i> Real-time Solar Data</li>
+                        <li style="margin-bottom:0.5rem;"><i class="fas fa-leaf mr-2"></i> Environmental Impact Metrics</li>
+                        <li style="margin-bottom:0.5rem;"><i class="fas fa-bolt mr-2"></i> Power Output & Efficiency</li>
+                        <li><i class="fas fa-globe mr-2"></i> Multi-site & Global Monitoring</li>
+                    </ul>
+                    <a href="https://app.powerbi.com/view?r=eyJrIjoiNGNjNTEyNmEtNTg0YS00Mjc4LTliN2EtNzBjMjE0MGVmMTFkIiwidCI6IjQ3NTIxNzEzLTgyMmYtNGZhNS04MDg4LTg3OThiYzJhZWQ5YSJ9" target="_blank" class="powerbi-btn"><i class="fas fa-external-link-alt mr-2"></i>Open Power BI Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="drilldownModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:1rem;">Efficiency Details</h3>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        // Theme switcher
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+        }
+        // Collapsible sections
+        function toggleSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('collapsed');
+        }
+        // Animated counters
+        function animateValue(el, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                el.textContent = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    el.textContent = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        // Refresh all analytics
+        function refreshAll() {
+            location.reload();
+        }
+        // Download as PDF (simple print for now)
+        function downloadPDF() {
+            window.print();
+        }
+        // CSV Export
+        function exportCSV() {
+            let csv = 'Section,Label,Value\n';
+            document.querySelectorAll('.section').forEach(section => {
+                const sectionName = section.querySelector('h2')?.innerText || '';
+                section.querySelectorAll('.stat-card').forEach(card => {
+                    const label = card.querySelector('.stat-label')?.innerText || '';
+                    const value = card.querySelector('.stat-value')?.innerText || '';
+                    csv += `"${sectionName}","${label}","${value}"\n`;
+                });
+            });
+            const blob = new Blob([csv], {type: 'text/csv'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'analytics_dashboard.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        // Date Range Picker (demo: just reloads data, but could filter in real app)
+        document.getElementById('startDate').addEventListener('change', refreshAll);
+        document.getElementById('endDate').addEventListener('change', refreshAll);
+        // Live Mode
+        let liveInterval = null;
+        function toggleLive() {
+            const sw = document.getElementById('liveSwitch');
+            sw.classList.toggle('active');
+            if (sw.classList.contains('active')) {
+                liveInterval = setInterval(refreshAll, 30000);
+            } else {
+                clearInterval(liveInterval);
+            }
+        }
+        // Drilldown Modal
+        function openModal(details) {
+            document.getElementById('modalDetails').innerHTML = details;
+            document.getElementById('drilldownModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('drilldownModal').style.display = 'none';
+        }
+        // User Notes/Annotations
+        function getNotesKey(section) { return 'notes-' + section; }
+        function loadNotes(section) {
+            const notes = JSON.parse(localStorage.getItem(getNotesKey(section)) || '[]');
+            const list = document.getElementById('notes-' + section);
+            if (!list) return;
+            list.innerHTML = '';
+            notes.forEach((note, idx) => {
+                const div = document.createElement('div');
+                div.className = 'note-item';
+                div.innerHTML = `<span>${note}</span><span class='note-delete' onclick='deleteNote("${section}",${idx})' title='Delete'>&times;</span>`;
+                list.appendChild(div);
+            });
+        }
+        function addNote(section) {
+            const input = document.getElementById('note-' + section);
+            if (!input.value.trim()) return;
+            const notes = JSON.parse(localStorage.getItem(getNotesKey(section)) || '[]');
+            notes.push(input.value.trim());
+            localStorage.setItem(getNotesKey(section), JSON.stringify(notes));
+            input.value = '';
+            loadNotes(section);
+        }
+        function deleteNote(section, idx) {
+            const notes = JSON.parse(localStorage.getItem(getNotesKey(section)) || '[]');
+            notes.splice(idx, 1);
+            localStorage.setItem(getNotesKey(section), JSON.stringify(notes));
+            loadNotes(section);
+        }
+        ['weather','environment','financial','iot','multisite'].forEach(loadNotes);
+        // Real-Time Alerts/Notifications
+        function showAlert(msg) {
+            const bar = document.getElementById('alertBar');
+            document.getElementById('alertMsg').innerHTML = msg;
+            bar.style.display = 'flex';
+        }
+        function closeAlert() {
+            document.getElementById('alertBar').style.display = 'none';
+        }
+        // Check for alert conditions after data loads
+        function checkAlerts() {
+            // Example: check efficiency and dustiness
+            const effCard = document.querySelector('#financial-data .stat-card .stat-value');
+            const dustCard = document.querySelector('#weather-data .stat-card .stat-value');
+            let eff = effCard ? parseFloat(effCard.textContent.replace(/[^\d.\-]/g, '')) : null;
+            let dust = dustCard ? parseFloat(dustCard.textContent.replace(/[^\d.\-]/g, '')) : null;
+            if (eff !== null && eff < 85) {
+                showAlert('⚠️ Efficiency dropped below 85%! Immediate attention recommended.');
+            } else if (dust !== null && dust > 40) {
+                showAlert('⚠️ Dust level is above 40%! Cleaning recommended.');
+            }
+        }
+        // After data is loaded, animate counters
+        function animateStats() {
+            document.querySelectorAll('.stat-value').forEach(function(el) {
+                const val = parseFloat(el.textContent.replace(/[^\d.\-]/g, ''));
+                if (!isNaN(val)) animateValue(el, 0, val, 1200);
+            });
+        }
+        // Weather
+        fetch('/get_weather_data').then(r=>r.json()).then(data=>{
+            document.getElementById('weather-data').innerHTML = `
+                <div class="card-header"><i class="fas fa-cloud-sun fa-2x"></i> <span style="font-size:1.2rem;font-weight:600;">Current Weather</span></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-thermometer-half" style="color:#ff9800;"></i></div><div class="stat-label">Temperature</div><div class="stat-value">${data.temperature}°C</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-tint" style="color:#2196f3;"></i></div><div class="stat-label">Humidity</div><div class="stat-value">${data.humidity}%</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-wind" style="color:#90caf9;"></i></div><div class="stat-label">Wind Speed</div><div class="stat-value">${data.wind_speed} km/h</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-sun" style="color:#ffd600;"></i></div><div class="stat-label">Solar Radiation</div><div class="stat-value">${data.solar_radiation} W/m²</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-cloud" style="color:#bdbdbd;"></i></div><div class="stat-label">Condition</div><div class="stat-value">${data.condition.replace('_',' ')}</div></div>
+                </div>
+            `;
+            animateStats();
+            checkAlerts();
+        });
+        // Environmental Impact
+        fetch('/get_environmental_data', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({history:[]})})
+        .then(r=>r.json()).then(data=>{
+            document.getElementById('environment-data').innerHTML = `
+                <div class="card-header"><i class="fas fa-leaf fa-2x"></i> <span style="font-size:1.2rem;font-weight:600;">Impact Metrics</span></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-leaf" style="color:#43cea2;"></i></div><div class="stat-label">CO₂ Saved</div><div class="stat-value">${data.carbon_saved} kg</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-bolt" style="color:#ffd600;"></i></div><div class="stat-label">Energy Saved</div><div class="stat-value">${data.energy_saved} kWh</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-dollar-sign" style="color:#ff9800;"></i></div><div class="stat-label">Money Saved</div><div class="stat-value">$${data.money_saved}</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-award" style="color:#185a9d;"></i></div><div class="stat-label">Env. Score</div><div class="stat-value">${data.environmental_score}</div></div>
+                </div>
+            `;
+            animateStats();
+            checkAlerts();
+        });
+        // Financial Analytics
+        fetch('/get_financial_data', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({history:[]})})
+        .then(r=>r.json()).then(data=>{
+            document.getElementById('financial-data').innerHTML = `
+                <div class="card-header"><i class="fas fa-dollar-sign fa-2x"></i> <span style="font-size:1.2rem;font-weight:600;">Financial Stats</span></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-piggy-bank" style="color:#43cea2;"></i></div><div class="stat-label">Annual Savings</div><div class="stat-value">$${data.annual_savings}</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-percentage" style="color:#185a9d;"></i></div><div class="stat-label">ROI</div><div class="stat-value">${data.roi}%</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-hourglass-half" style="color:#ffd600;"></i></div><div class="stat-label">Payback</div><div class="stat-value">${data.payback_period}</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-broom" style="color:#ff9800;"></i></div><div class="stat-label">Cleaning Cost</div><div class="stat-value">$${data.cleaning_cost}</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-tools" style="color:#43cea2;"></i></div><div class="stat-label">Equipment</div><div class="stat-value">$${data.equipment_cost}</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-cog" style="color:#185a9d;"></i></div><div class="stat-label">Labor</div><div class="stat-value">$${data.labor_cost}</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-calculator" style="color:#e74c3c;"></i></div><div class="stat-label">Total Cost</div><div class="stat-value">$${data.total_cost}</div></div>
+                </div>
+            `;
+            animateStats();
+            checkAlerts();
+        });
+        // IoT Monitoring
+        fetch('/get_iot_data').then(r=>r.json()).then(data=>{
+            document.getElementById('iot-data').innerHTML = `
+                <div class="card-header"><i class="fas fa-broadcast-tower fa-2x"></i> <span style="font-size:1.2rem;font-weight:600;">Live Sensors</span></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-thermometer-half" style="color:#ff9800;"></i></div><div class="stat-label">Panel Temp</div><div class="stat-value">${data.panel_temperature}°C</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-cloud" style="color:#2196f3;"></i></div><div class="stat-label">Dust Sensor</div><div class="stat-value">${data.dust_sensor} mg/m³</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-bolt" style="color:#ffd600;"></i></div><div class="stat-label">Power Output</div><div class="stat-value">${data.power_output} kW</div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-clock" style="color:#43cea2;"></i></div><div class="stat-label">Timestamp</div><div class="stat-value">${new Date(data.timestamp*1000).toLocaleString()}</div></div>
+                </div>
+            `;
+            animateStats();
+            checkAlerts();
+        });
+        // Multisite Management
+        fetch('/get_multisite_data').then(r=>r.json()).then(data=>{
+            let html = '<div class="card-header"><i class="fas fa-globe fa-2x"></i> <span style="font-size:1.2rem;font-weight:600;">Sites Overview</span></div>';
+            html += '<div class="stats-grid">';
+            data.sites.forEach(site=>{
+                html += `<div class="site-card">
+                    <div style="flex:1;">
+                        <div style="font-size:1.1rem;font-weight:700;">${site.name}</div>
+                        <div class="site-status ${site.color}">${site.status}</div>
+                        <div style="margin-top:8px;font-size:0.98rem;"><i class="fas fa-cloud" style="color:#2196f3;"></i> Dust: <b>${site.dust_level}%</b></div>
+                        <div style="font-size:0.98rem;"><i class="fas fa-bolt" style="color:#ffd600;"></i> Efficiency: <b>${site.efficiency}%</b></div>
+                    </div>
+                </div>`;
+            });
+            html += '</div>';
+            document.getElementById('multisite-data').innerHTML = html;
+            animateStats();
+            checkAlerts();
+        });
+        // Efficiency Over Time Chart (demo data)
+        var options = {
+            chart: {
+                type: 'line',
+                height: 360,
+                toolbar: { show: false },
+                background: 'transparent',
+                events: {
+                    dataPointSelection: function(event, chartContext, config) {
+                        const month = options.xaxis.categories[config.dataPointIndex];
+                        const value = options.series[0].data[config.dataPointIndex];
+                        openModal(`<b>Month:</b> ${month}<br><b>Efficiency:</b> ${value}%<br><br>Tip: This is a demo drilldown. In a real app, you could show more details or trends for this month.`);
+                    }
+                }
+            },
+            series: [{
+                name: 'Efficiency',
+                data: [92, 90, 88, 85, 87, 89, 91, 93, 92, 90, 88, 87]
+            }],
+            xaxis: {
+                categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                labels: { style: { colors: '#1a237e', fontWeight: 700, fontSize: '15px' } },
+                axisBorder: { show: true, color: '#b3c6e0' },
+                axisTicks: { show: true, color: '#b3c6e0' }
+            },
+            yaxis: {
+                min: 80,
+                max: 100,
+                labels: { style: { colors: '#1a237e', fontWeight: 700, fontSize: '15px' } }
+            },
+            colors: ['#1a237e'],
+            stroke: { width: 5, curve: 'smooth' },
+            markers: { size: 6, colors: ['#ff4e50'], strokeColors: '#fff', strokeWidth: 2 },
+            grid: { borderColor: '#b3c6e0', strokeDashArray: 2 },
+            tooltip: { theme: 'light', y: { formatter: val => val + '%' } },
+            dataLabels: { enabled: false },
+            legend: { show: false }
+        };
+        var chart = new ApexCharts(document.querySelector("#efficiencyChart"), options);
+        chart.render();
+    </script>
+</body>
+</html> 

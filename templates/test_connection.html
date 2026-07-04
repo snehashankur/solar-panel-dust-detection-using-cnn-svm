@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection Test - Solar Panel Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-color: #bee5eb;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+        }
+        .result-display {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .chart-container {
+            height: 200px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        .metric {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            min-width: 100px;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔗 Flask-Frontend Connection Test</h1>
+        <p>This page tests all connections between Flask backend and frontend components.</p>
+        
+        <!-- Connection Status -->
+        <div class="test-section info">
+            <h3>🔍 Connection Status</h3>
+            <div id="connectionStatus">Testing connection...</div>
+        </div>
+        
+        <!-- Upload Test -->
+        <div class="test-section">
+            <h3>📤 Image Upload Test</h3>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <p>Click to select an image file (PNG, JPG, JPEG)</p>
+                <input type="file" id="fileInput" accept=".png,.jpg,.jpeg" style="display: none;" onchange="handleFileSelect(this)">
+            </div>
+            <button onclick="testUpload()">Test Upload with Sample Data</button>
+        </div>
+        
+        <!-- API Endpoints Test -->
+        <div class="test-section">
+            <h3>🌐 API Endpoints Test</h3>
+            <button onclick="testHealthCheck()">Health Check</button>
+            <button onclick="testWeatherData()">Weather Data</button>
+            <button onclick="testAnalytics()">Analytics</button>
+            <button onclick="testPredictions()">Predictions</button>
+            <button onclick="testSchedule()">Schedule</button>
+            <button onclick="testExport()">Export Report</button>
+        </div>
+        
+        <!-- Results Display -->
+        <div class="test-section">
+            <h3>📊 Results & Charts</h3>
+            <div id="resultsDisplay" class="result-display">No results yet...</div>
+        </div>
+        
+        <!-- Metrics Display -->
+        <div class="test-section">
+            <h3>📈 Live Metrics</h3>
+            <div id="metricsDisplay">
+                <div class="metric">
+                    <div class="metric-value" id="dustLevel">--%</div>
+                    <div>Dust Level</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="powerPotential">--%</div>
+                    <div>Power Potential</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="efficiency">--%</div>
+                    <div>Efficiency</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="confidence">--%</div>
+                    <div>Confidence</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chart Containers -->
+        <div class="test-section">
+            <h3>📊 Chart Visualization</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h4>Dust Level Gauge</h4>
+                    <div id="testGaugeChart" class="chart-container">Gauge Chart</div>
+                </div>
+                <div>
+                    <h4>Power Potential</h4>
+                    <div id="testPowerChart" class="chart-container">Power Chart</div>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <h4>Trend Chart</h4>
+                <div id="testTrendChart" class="chart-container">Trend Chart</div>
+            </div>
+        </div>
+        
+        <!-- Console Output -->
+        <div class="test-section">
+            <h3>📝 Console Output</h3>
+            <div id="consoleOutput" class="result-display"></div>
+        </div>
+    </div>
+
+    <script>
+        // Override console to capture output
+        const originalConsole = {
+            log: console.log,
+            error: console.error,
+            warn: console.warn
+        };
+        
+        function addToConsole(type, ...args) {
+            const consoleDiv = document.getElementById('consoleOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            consoleDiv.textContent += `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+        
+        console.log = (...args) => {
+            originalConsole.log(...args);
+            addToConsole('log', ...args);
+        };
+        
+        console.error = (...args) => {
+            originalConsole.error(...args);
+            addToConsole('error', ...args);
+        };
+        
+        console.warn = (...args) => {
+            originalConsole.warn(...args);
+            addToConsole('warn', ...args);
+        };
+        
+        // Test connection status
+        async function testConnection() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                document.getElementById('connectionStatus').innerHTML = 
+                    `<span style="color: green;">✅ Connected to Flask Backend</span><br>
+                     Status: ${data.status}<br>
+                     Models Loaded: ${data.models_loaded}<br>
+                     Timestamp: ${new Date(data.timestamp * 1000).toLocaleString()}`;
+            } catch (error) {
+                document.getElementById('connectionStatus').innerHTML = 
+                    `<span style="color: red;">❌ Connection Failed</span><br>
+                     Error: ${error.message}`;
+            }
+        }
+        
+        // Test upload with sample data
+        async function testUpload() {
+            console.log('Testing upload with sample data...');
+            
+            // Create a mock file
+            const mockFile = new File(['mock image data'], 'test.jpg', { type: 'image/jpeg' });
+            const formData = new FormData();
+            formData.append('file', mockFile);
+            
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                console.log('Upload result:', result);
+                
+                if (result.success || result.dustiness !== undefined) {
+                    displayResults(result);
+                    updateMetrics(result);
+                } else {
+                    console.error('Upload failed:', result.error);
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+            }
+        }
+        
+        // Handle file selection
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                console.log('File selected:', file.name);
+                uploadFile(file);
+            }
+        }
+        
+        // Upload actual file
+        async function uploadFile(file) {
+            console.log('Uploading file:', file.name);
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                console.log('Upload result:', result);
+                
+                if (result.success || result.dustiness !== undefined) {
+                    displayResults(result);
+                    updateMetrics(result);
+                } else {
+                    console.error('Upload failed:', result.error);
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+            }
+        }
+        
+        // Display results
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('resultsDisplay');
+            resultsDiv.textContent = JSON.stringify(result, null, 2);
+        }
+        
+        // Update metrics
+        function updateMetrics(result) {
+            if (result.dustiness !== undefined) {
+                document.getElementById('dustLevel').textContent = result.dustiness.toFixed(1) + '%';
+            }
+            if (result.power_potential !== undefined) {
+                document.getElementById('powerPotential').textContent = result.power_potential.toFixed(1) + '%';
+            }
+            if (result.efficiency !== undefined) {
+                document.getElementById('efficiency').textContent = result.efficiency.toFixed(1) + '%';
+            }
+            if (result.confidence !== undefined) {
+                document.getElementById('confidence').textContent = (result.confidence * 100).toFixed(1) + '%';
+            }
+        }
+        
+        // API endpoint tests
+        async function testHealthCheck() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                console.log('Health check:', data);
+            } catch (error) {
+                console.error('Health check error:', error);
+            }
+        }
+        
+        async function testWeatherData() {
+            try {
+                const response = await fetch('/get_weather_data');
+                const data = await response.json();
+                console.log('Weather data:', data);
+            } catch (error) {
+                console.error('Weather data error:', error);
+            }
+        }
+        
+        async function testAnalytics() {
+            try {
+                const response = await fetch('/get_analytics', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ history: [] })
+                });
+                const data = await response.json();
+                console.log('Analytics:', data);
+            } catch (error) {
+                console.error('Analytics error:', error);
+            }
+        }
+        
+        async function testPredictions() {
+            try {
+                const response = await fetch('/get_predictions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ history: [] })
+                });
+                const data = await response.json();
+                console.log('Predictions:', data);
+            } catch (error) {
+                console.error('Predictions error:', error);
+            }
+        }
+        
+        async function testSchedule() {
+            try {
+                const response = await fetch('/generate_schedule', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                console.log('Schedule:', data);
+            } catch (error) {
+                console.error('Schedule error:', error);
+            }
+        }
+        
+        async function testExport() {
+            try {
+                const response = await fetch('/export_report', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ history: [] })
+                });
+                const data = await response.json();
+                console.log('Export:', data);
+            } catch (error) {
+                console.error('Export error:', error);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Connection test page loaded');
+            testConnection();
+        });
+    </script>
+</body>
+</html> 

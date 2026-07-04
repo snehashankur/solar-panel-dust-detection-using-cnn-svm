@@ -1,0 +1,10 @@
+Flask==2.3.3
+Werkzeug==2.3.7
+tensorflow==2.13.0
+scikit-learn==1.3.0
+joblib==1.3.2
+numpy==1.24.3
+Pillow==10.0.0
+Flask-Limiter==3.5.0
+python-dotenv==1.0.0
+google-generativeai==0.3.1 

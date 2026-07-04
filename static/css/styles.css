@@ -1,0 +1,1266 @@
+/* Particle Background */
+.particle-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    transform: translateZ(0);
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: particleFloat 10s infinite linear;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Glassmorphism Card */
+.bg-glass {
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Advanced Hover Effects */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.hover-glow {
+    transition: all 0.3s ease;
+}
+.hover-glow:hover {
+    box-shadow: 0 0 30px rgba(0, 207, 200, 0.5);
+    transform: scale(1.05);
+}
+
+/* 3D Card Effects */
+.card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+.card-3d:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+}
+
+/* Gradient Animations */
+.gradient-animate {
+    background: linear-gradient(-45deg, #00cfc8, #0066ff, #00e676, #ffeb3b);
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    will-change: background-position;
+    transform: translateZ(0);
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Progress Bar */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00cfc8, #0066ff);
+    width: 0;
+    transition: width 0.3s ease-out;
+    will-change: width;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    z-index: 100;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.pyramid-loader {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(30deg);
+}
+
+.pyramid-loader:before,
+.pyramid-loader:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+}
+
+.pyramid-loader:before {
+    bottom: 0;
+    border-bottom: 100px solid #00cfc8;
+    animation: pyramidLoader 2s infinite linear;
+}
+
+.pyramid-loader:after {
+    top: 0;
+    border-top: 100px solid #0066ff;
+    animation: pyramidLoader 2s infinite linear reverse;
+}
+
+@keyframes pyramidLoader {
+    0% { opacity: 0.1; }
+    50% { opacity: 1; }
+    100% { opacity: 0.1; }
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-in;
+    will-change: opacity, transform;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-bounce {
+    animation: bounce 2s infinite;
+    will-change: transform;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+    will-change: opacity;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.animate-slide-in {
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-zoom-in {
+    animation: zoomIn 0.5s ease-out;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Floating Animation */
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Warning Highlight */
+.warning-highlight {
+    background: rgba(255, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    color: #ff6666;
+    font-weight: bold;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-5px); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .warning-highlight::before,
+    .warning-highlight::after {
+        display: none;
+    }
+    .md\:ml-64 { margin-left: 0 !important; }
+    #sidebar { width: 100vw !important; }
+    .animate-float,
+    .animate-bounce,
+    .animate-pulse {
+        animation: none;
+    }
+    .powerbi-card:hover {
+        transform: none;
+    }
+    .hover-lift:hover {
+        transform: none;
+    }
+    .chart-container:hover {
+        transform: none;
+    }
+    .bg-glass {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .particle {
+        display: none;
+    }
+    .powerbi-bg-animation {
+        background: rgba(251, 191, 36, 0.05);
+        animation: none;
+    }
+    .gradient-animate {
+        background: linear-gradient(-45deg, #00cfc8, #0066ff);
+        animation: none;
+    }
+}
+
+/* Chart Container Polishing */
+.chart-container {
+    box-shadow: 0 4px 16px 0 rgba(0,0,0,0.1);
+    border-radius: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.chart-container:hover {
+    box-shadow: 0 6px 20px 0 rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+}
+
+.chart-container:hover::before {
+    left: 100%;
+}
+
+/* Button Enhancements */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 207, 200, 0.3);
+}
+
+/* Sensor Indicators */
+.sensor-indicator {
+    transition: box-shadow 0.3s ease;
+    will-change: box-shadow;
+}
+
+.sensor-indicator.critical {
+    animation: criticalPulse 2s infinite;
+    will-change: box-shadow;
+}
+
+@keyframes criticalPulse {
+    0%, 100% { box-shadow: 0 0 5px currentColor; }
+    50% { box-shadow: 0 0 15px currentColor; }
+}
+
+/* Environmental Score Bar */
+.env-score-bar {
+    background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff00);
+    background-size: 150% 100%;
+    animation: envScoreGlow 3s ease-in-out infinite alternate;
+    will-change: box-shadow;
+}
+
+@keyframes envScoreGlow {
+    0% { box-shadow: 0 0 5px rgba(255, 68, 68, 0.3); }
+    100% { box-shadow: 0 0 10px rgba(0, 255, 0, 0.3); }
+}
+
+/* Misc */
+::-webkit-scrollbar {
+    width: 6px;
+    background: #222831;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00cfc8;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0066ff;
+}
+
+/* Dark mode enhancements */
+.dark .bg-gray-800\/90 {
+    background: rgba(17, 24, 39, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #00cfc8;
+    outline-offset: 2px;
+}
+
+/* Loading states */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid transparent;
+    border-top: 2px solid #00cfc8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    will-change: transform;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Progress Bars */
+.progress-bar-enhanced {
+    background: linear-gradient(90deg, #00cfc8, #0066ff, #00e676);
+    background-size: 200% 100%;
+    animation: progressGlow 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(0, 207, 200, 0.5);
+}
+@keyframes progressGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(0, 207, 200, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(0, 207, 200, 0.8); }
+}
+
+/* 3D Solar Panel Animation */
+.solar-panel-3d {
+    transform-style: preserve-3d;
+    animation: solarFloat 6s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes solarFloat {
+    0%, 100% { transform: translateY(0px) rotateY(0deg); }
+    50% { transform: translateY(-8px) rotateY(3deg); }
+}
+
+/* Status Badge Animations */
+.status-badge {
+    position: relative;
+    overflow: hidden;
+}
+.status-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+.status-badge:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Image Preview */
+.image-preview-enhanced {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.image-preview-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+.image-preview-enhanced:hover::before {
+    transform: translateX(100%);
+}
+
+/* Score Animation */
+.score-highlight {
+    animation: scorePulse 1s ease-in-out;
+}
+@keyframes scorePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Enhanced Chart Containers */
+.chart-container-enhanced {
+    background: linear-gradient(135deg, rgba(55, 65, 81, 0.8), rgba(31, 41, 55, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.chart-container-enhanced:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(0, 207, 200, 0.3);
+}
+
+/* Action Button Enhancements */
+.action-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+.action-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Enhanced Loading States */
+.loading-enhanced {
+    position: relative;
+}
+.loading-enhanced::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: loadingShimmer 1.5s infinite;
+}
+@keyframes loadingShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Power BI Section Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Power BI Gradient Text */
+.powerbi-gradient-text {
+    background: linear-gradient(45deg, #fbbf24, #f97316, #ef4444);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 6s ease-in-out infinite;
+    will-change: background-position;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Power BI Card Hover Effects */
+.powerbi-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.powerbi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.powerbi-card:hover::before {
+    left: 100%;
+}
+
+.powerbi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(251, 191, 36, 0.2);
+}
+
+/* Power BI Button Glow Effect */
+.powerbi-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.powerbi-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.powerbi-button:hover::before {
+    left: 100%;
+}
+
+/* Power BI Status Badge Pulse */
+.powerbi-status-pulse {
+    animation: status-pulse 3s ease-in-out infinite;
+    will-change: transform, box-shadow;
+}
+
+@keyframes status-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 0 6px rgba(251, 191, 36, 0);
+        transform: scale(1.02);
+    }
+}
+
+/* Power BI Feature Icons */
+.powerbi-feature-icon {
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+.powerbi-feature-icon:hover {
+    transform: rotate(180deg) scale(1.05);
+}
+
+/* Power BI Stats Counter Animation */
+.powerbi-stat {
+    transition: all 0.3s ease;
+}
+
+.powerbi-stat:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 20px currentColor;
+}
+
+/* Power BI Section Background Animation */
+.powerbi-bg-animation {
+    background: linear-gradient(-45deg, rgba(251, 191, 36, 0.05), rgba(249, 115, 22, 0.05), rgba(239, 68, 68, 0.05));
+    background-size: 200% 200%;
+    animation: bg-shift 10s ease-in-out infinite;
+    will-change: background-position;
+}
+
+@keyframes bg-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Power BI Link Hover Effect */
+.powerbi-link {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.powerbi-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #fbbf24, #f97316);
+    transition: width 0.3s ease;
+}
+
+.powerbi-link:hover::after {
+    width: 100%;
+}
+
+/* Power BI Dashboard Preview Glow */
+.powerbi-preview {
+    position: relative;
+}
+
+.powerbi-preview::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #fbbf24, #f97316, #ef4444, #fbbf24);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.powerbi-preview:hover::before {
+    opacity: 1;
+}
+
+/* Power BI Responsive Enhancements */
+@media (max-width: 768px) {
+    .powerbi-card {
+        margin-bottom: 1rem;
+    }
+    
+    .powerbi-feature-icon {
+        transform: scale(0.9);
+    }
+    
+    .powerbi-stat {
+        font-size: 1.5rem;
+    }
+}
+
+/* Power BI Loading Animation */
+.powerbi-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(251, 191, 36, 0.3);
+    border-radius: 50%;
+    border-top-color: #fbbf24;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Power BI Success Animation */
+.powerbi-success {
+    animation: success-bounce 0.6s ease-in-out;
+}
+
+@keyframes success-bounce {
+    0%, 20%, 53%, 80%, 100% { transform: translate3d(0, 0, 0); }
+    40%, 43% { transform: translate3d(0, -30px, 0); }
+    70% { transform: translate3d(0, -15px, 0); }
+    90% { transform: translate3d(0, -4px, 0); }
+}
+
+/* Power BI Error Animation */
+.powerbi-error {
+    animation: error-shake 0.5s ease-in-out;
+}
+
+@keyframes error-shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Power BI Data Flow Animation */
+.powerbi-data-flow {
+    position: relative;
+    overflow: hidden;
+}
+
+.powerbi-data-flow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.05), transparent);
+    animation: data-flow 4s ease-in-out infinite;
+    will-change: left;
+}
+
+@keyframes data-flow {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Power BI Chart Animation */
+.powerbi-chart {
+    transition: all 0.3s ease;
+}
+
+.powerbi-chart:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);
+}
+
+/* Power BI Notification Badge */
+.powerbi-notification {
+    position: relative;
+}
+
+.powerbi-notification::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: notification-pulse 3s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes notification-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Power BI Progress Bar */
+.powerbi-progress {
+    background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444);
+    background-size: 150% 100%;
+    animation: progress-shift 3s ease-in-out infinite;
+    will-change: background-position;
+}
+
+@keyframes progress-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Power BI Tooltip */
+.powerbi-tooltip {
+    position: relative;
+}
+
+.powerbi-tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1000;
+    will-change: opacity, transform;
+}
+
+.powerbi-tooltip:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-3px);
+}
+
+/* Power BI Modal Animation */
+.powerbi-modal {
+    animation: modal-slide-in 0.4s ease-out;
+    will-change: opacity, transform;
+}
+
+@keyframes modal-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Power BI Sidebar Animation */
+.powerbi-sidebar {
+    animation: sidebar-slide-in 0.5s ease-out;
+    will-change: transform, opacity;
+}
+
+@keyframes sidebar-slide-in {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Power BI Grid Animation */
+.powerbi-grid-item {
+    animation: grid-fade-in 0.6s ease-out;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+}
+
+.powerbi-grid-item:nth-child(1) { animation-delay: 0.1s; }
+.powerbi-grid-item:nth-child(2) { animation-delay: 0.2s; }
+.powerbi-grid-item:nth-child(3) { animation-delay: 0.3s; }
+.powerbi-grid-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes grid-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Power BI Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+    .powerbi-card {
+        background: rgba(31, 41, 55, 0.8);
+        border-color: rgba(251, 191, 36, 0.2);
+    }
+    
+    .powerbi-card:hover {
+        background: rgba(31, 41, 55, 0.9);
+        border-color: rgba(251, 191, 36, 0.4);
+    }
+}
+
+/* Power BI Accessibility */
+.powerbi-focus:focus {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+.powerbi-focus:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Power BI Print Styles */
+@media print {
+    .powerbi-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    .powerbi-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    .particle,
+    .animate-float,
+    .animate-bounce,
+    .animate-pulse,
+    .powerbi-bg-animation,
+    .gradient-animate {
+        display: none !important;
+    }
+    
+    .bg-glass {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+
+
+/* Enhanced Upload Section Styles */
+.upload-box {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(31, 41, 55, 0.6));
+    border: 2px dashed rgba(0, 207, 200, 0.3);
+}
+
+.upload-box:hover {
+    border-color: #00cfc8;
+    background: linear-gradient(135deg, rgba(0, 207, 200, 0.1), rgba(0, 102, 255, 0.1));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 207, 200, 0.2);
+}
+
+.upload-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 207, 200, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.upload-box:hover::before {
+    left: 100%;
+}
+
+.upload-box.dragover {
+    border-color: #00cfc8;
+    background: linear-gradient(135deg, rgba(0, 207, 200, 0.2), rgba(0, 102, 255, 0.2));
+    transform: scale(1.02);
+}
+
+/* Enhanced Button Styles */
+.btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #00cfc8, #0066ff);
+    border: none;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 207, 200, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 207, 200, 0.4);
+    background: linear-gradient(135deg, #00e6d9, #0077ff);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Alert Styles */
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid;
+    animation: slideInRight 0.3s ease-out;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.alert.error {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.alert.success {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Enhanced Image Preview */
+#imagePreview {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+#previewImage {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#previewImage:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced Loading Animation */
+.loading-overlay {
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 207, 200, 0.2);
+}
+
+.pyramid-loader {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(30deg);
+    animation: pyramidRotate 4s infinite linear;
+}
+
+.pyramid-loader:before,
+.pyramid-loader:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+}
+
+.pyramid-loader:before {
+    bottom: 0;
+    border-bottom: 120px solid #00cfc8;
+    animation: pyramidGlow 2s infinite ease-in-out;
+}
+
+.pyramid-loader:after {
+    top: 0;
+    border-top: 120px solid #0066ff;
+    animation: pyramidGlow 2s infinite ease-in-out reverse;
+}
+
+@keyframes pyramidRotate {
+    0% { transform: rotateX(-20deg) rotateY(0deg); }
+    100% { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+@keyframes pyramidGlow {
+    0%, 100% { 
+        opacity: 0.3;
+        filter: drop-shadow(0 0 10px currentColor);
+    }
+    50% { 
+        opacity: 1;
+        filter: drop-shadow(0 0 20px currentColor);
+    }
+}
+
+/* Enhanced Progress Bar */
+.progress-container {
+    background: rgba(17, 24, 39, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 207, 200, 0.3);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #00cfc8, #0066ff, #00e676);
+    background-size: 200% 100%;
+    animation: progressGlow 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(0, 207, 200, 0.5);
+}
+
+@keyframes progressGlow {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(0, 207, 200, 0.5);
+    }
+    50% { 
+        box-shadow: 0 0 30px rgba(0, 207, 200, 0.8);
+    }
+}
+
+/* Enhanced Result Card */
+.result-card {
+    background: linear-gradient(135deg, rgba(31, 41, 55, 0.9), rgba(17, 24, 39, 0.9));
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 207, 200, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.result-card:hover {
+    border-color: rgba(0, 207, 200, 0.4);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Enhanced Chart Containers */
+.chart-container {
+    background: linear-gradient(135deg, rgba(55, 65, 81, 0.8), rgba(31, 41, 55, 0.8));
+    border: 1px solid rgba(0, 207, 200, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    border-color: rgba(0, 207, 200, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 207, 200, 0.1);
+}
+
+/* Enhanced Status Badge */
+#statusBadge {
+    transition: all 0.3s ease;
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+    50% { 
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+    }
+}
+
+/* Enhanced Upload Icon */
+.upload-box i.fa-cloud-upload-alt {
+    animation: uploadFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(0, 207, 200, 0.5));
+}
+
+@keyframes uploadFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Enhanced File Input */
+#fileInput {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Enhanced Drop Area */
+#dropArea {
+    position: relative;
+    cursor: pointer;
+}
+
+#dropArea::after {
+    content: '📸';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    opacity: 0.5;
+    animation: cameraBlink 2s infinite;
+}
+
+@keyframes cameraBlink {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}

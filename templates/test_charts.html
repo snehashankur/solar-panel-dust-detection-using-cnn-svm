@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts & Environmental Data Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #1f2937;
+            color: white;
+        }
+        .test-container {
+            background: #374151;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .chart-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #4b5563;
+            border-radius: 8px;
+        }
+        .chart-container {
+            height: 300px;
+            margin: 15px 0;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .metric-card {
+            background: #6b7280;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: #10b981; }
+        .error { background: #ef4444; }
+        .info { background: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📊 Charts & Environmental Data Test</h1>
+        
+        <div class="status info">
+            <h3>Test Status</h3>
+            <div id="testStatus">Initializing...</div>
+        </div>
+        
+        <div class="chart-section">
+            <h3>🎯 Dust Level Gauge Chart</h3>
+            <div id="gaugeChart" class="chart-container"></div>
+            <button onclick="updateGaugeChart()">Update Gauge</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>⚡ Power Potential Chart</h3>
+            <div id="powerChart" class="chart-container"></div>
+            <button onclick="updatePowerChart()">Update Power</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>📈 Dust vs Power Comparison</h3>
+            <div id="dustinessChart" class="chart-container"></div>
+            <button onclick="updateDustinessChart()">Update Comparison</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>🍃 Dust Composition (Pie Chart)</h3>
+            <div id="dustTypeChart" class="chart-container"></div>
+            <button onclick="updateDustTypeChart()">Update Composition</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>🔮 Future Predictions</h3>
+            <div id="forecastChart" class="chart-container"></div>
+            <button onclick="updateForecastChart()">Update Forecast</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>📊 Trend Chart</h3>
+            <div id="trendChart" class="chart-container"></div>
+            <button onclick="updateTrendChart()">Update Trend</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>🌱 Environmental Impact</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div>CO₂ Saved</div>
+                    <div class="metric-value" id="carbonSaved">-- kg</div>
+                </div>
+                <div class="metric-card">
+                    <div>Energy Saved</div>
+                    <div class="metric-value" id="energySaved">-- kWh</div>
+                </div>
+                <div class="metric-card">
+                    <div>Money Saved</div>
+                    <div class="metric-value" id="moneySaved">$--</div>
+                </div>
+                <div class="metric-card">
+                    <div>Environmental Score</div>
+                    <div class="metric-value" id="envScore">--%</div>
+                </div>
+            </div>
+            <button onclick="loadEnvironmentalData()">Load Environmental Data</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>💰 Financial Analytics</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div>Annual Savings</div>
+                    <div class="metric-value" id="annualSavings">$--</div>
+                </div>
+                <div class="metric-card">
+                    <div>ROI</div>
+                    <div class="metric-value" id="roi">--%</div>
+                </div>
+                <div class="metric-card">
+                    <div>Payback Period</div>
+                    <div class="metric-value" id="paybackPeriod">--</div>
+                </div>
+                <div class="metric-card">
+                    <div>Total Cost</div>
+                    <div class="metric-value" id="totalCost">$--</div>
+                </div>
+            </div>
+            <button onclick="loadFinancialData()">Load Financial Data</button>
+        </div>
+        
+        <div class="chart-section">
+            <h3>🧪 Test All Charts</h3>
+            <button onclick="testAllCharts()">Test All Charts with Sample Data</button>
+            <button onclick="testRealData()">Test with Real API Data</button>
+        </div>
+    </div>
+
+    <script>
+        let charts = {};
+        
+        function updateTestStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('testStatus');
+            statusDiv.innerHTML = `<span class="status ${type}">${message}</span>`;
+        }
+        
+        function initializeCharts() {
+            try {
+                // Initialize Gauge Chart
+                charts.gauge = new ApexCharts(document.getElementById('gaugeChart'), {
+                    series: [0],
+                    chart: { 
+                        type: 'radialBar', 
+                        height: 300,
+                        background: 'transparent'
+                    },
+                    plotOptions: {
+                        radialBar: {
+                            startAngle: -135,
+                            endAngle: 135,
+                            hollow: { size: '70%' },
+                            track: { background: '#6b7280' },
+                            dataLabels: {
+                                name: { show: false },
+                                value: { 
+                                    fontSize: '24px', 
+                                    color: '#60A5FA',
+                                    formatter: function(val) {
+                                        return val + '%';
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    fill: { colors: ['#60A5FA'] },
+                    stroke: { lineCap: 'round' }
+                });
+                charts.gauge.render();
+                
+                // Initialize Power Chart
+                charts.power = new ApexCharts(document.getElementById('powerChart'), {
+                    series: [0],
+                    chart: { 
+                        type: 'radialBar', 
+                        height: 300,
+                        background: 'transparent'
+                    },
+                    plotOptions: {
+                        radialBar: {
+                            startAngle: -135,
+                            endAngle: 135,
+                            hollow: { size: '70%' },
+                            track: { background: '#6b7280' },
+                            dataLabels: {
+                                name: { show: false },
+                                value: { 
+                                    fontSize: '24px', 
+                                    color: '#FBBF24',
+                                    formatter: function(val) {
+                                        return val + '%';
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    fill: { colors: ['#FBBF24'] },
+                    stroke: { lineCap: 'round' }
+                });
+                charts.power.render();
+                
+                // Initialize Dust vs Power Chart
+                charts.dustiness = new ApexCharts(document.getElementById('dustinessChart'), {
+                    series: [
+                        { name: 'Dust Level', data: [0] },
+                        { name: 'Power Potential', data: [100] }
+                    ],
+                    chart: { 
+                        type: 'bar', 
+                        height: 300,
+                        background: 'transparent',
+                        stacked: false
+                    },
+                    xaxis: { 
+                        categories: ['Current'],
+                        labels: { style: { colors: '#e5e7eb' } }
+                    },
+                    yaxis: {
+                        labels: { style: { colors: '#e5e7eb' } }
+                    },
+                    colors: ['#EF4444', '#10B981'],
+                    grid: {
+                        borderColor: '#6b7280'
+                    },
+                    legend: {
+                        labels: { colors: '#e5e7eb' }
+                    }
+                });
+                charts.dustiness.render();
+                
+                // Initialize Dust Type Chart
+                charts.dustType = new ApexCharts(document.getElementById('dustTypeChart'), {
+                    series: [44, 55, 13, 43],
+                    chart: { 
+                        type: 'donut', 
+                        height: 300,
+                        background: 'transparent'
+                    },
+                    labels: ['Sand', 'Pollen', 'Bird Droppings', 'Other'],
+                    colors: ['#F59E0B', '#10B981', '#EF4444', '#8B5CF6'],
+                    legend: {
+                        labels: { colors: '#e5e7eb' }
+                    },
+                    plotOptions: {
+                        pie: {
+                            donut: {
+                                size: '70%'
+                            }
+                        }
+                    }
+                });
+                charts.dustType.render();
+                
+                // Initialize Forecast Chart
+                charts.forecast = new ApexCharts(document.getElementById('forecastChart'), {
+                    series: [{ name: 'Predicted Dust', data: [30, 40, 35, 50, 49, 60, 70] }],
+                    chart: { 
+                        type: 'area', 
+                        height: 300,
+                        background: 'transparent'
+                    },
+                    xaxis: { 
+                        categories: ['Today', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'],
+                        labels: { style: { colors: '#e5e7eb' } }
+                    },
+                    yaxis: {
+                        labels: { style: { colors: '#e5e7eb' } }
+                    },
+                    colors: ['#8B5CF6'],
+                    fill: {
+                        type: 'gradient',
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.7,
+                            opacityTo: 0.9,
+                            stops: [0, 90, 100]
+                        }
+                    }
+                });
+                charts.forecast.render();
+                
+                // Initialize Trend Chart
+                charts.trend = new ApexCharts(document.getElementById('trendChart'), {
+                    series: [{ name: 'Dust Level', data: [] }],
+                    chart: { 
+                        type: 'line', 
+                        height: 300,
+                        background: 'transparent'
+                    },
+                    xaxis: { 
+                        categories: [],
+                        labels: { style: { colors: '#e5e7eb' } }
+                    },
+                    yaxis: {
+                        labels: { style: { colors: '#e5e7eb' } }
+                    },
+                    colors: ['#60A5FA'],
+                    grid: {
+                        borderColor: '#6b7280'
+                    }
+                });
+                charts.trend.render();
+                
+                updateTestStatus('All charts initialized successfully!', 'success');
+                
+            } catch (error) {
+                updateTestStatus('Error initializing charts: ' + error.message, 'error');
+                console.error('Chart initialization error:', error);
+            }
+        }
+        
+        function updateGaugeChart() {
+            const dustiness = Math.floor(Math.random() * 80) + 10;
+            charts.gauge.updateSeries([dustiness]);
+            updateTestStatus(`Gauge chart updated with ${dustiness}% dust level`, 'success');
+        }
+        
+        function updatePowerChart() {
+            const power = Math.floor(Math.random() * 80) + 20;
+            charts.power.updateSeries([power]);
+            updateTestStatus(`Power chart updated with ${power}% efficiency`, 'success');
+        }
+        
+        function updateDustinessChart() {
+            const dustiness = Math.floor(Math.random() * 80) + 10;
+            const powerPotential = 100 - dustiness;
+            charts.dustiness.updateSeries([
+                { name: 'Dust Level', data: [dustiness] },
+                { name: 'Power Potential', data: [powerPotential] }
+            ]);
+            updateTestStatus(`Dust vs Power chart updated`, 'success');
+        }
+        
+        function updateDustTypeChart() {
+            const sand = Math.floor(Math.random() * 40) + 20;
+            const pollen = Math.floor(Math.random() * 30) + 20;
+            const birdDroppings = Math.floor(Math.random() * 15) + 5;
+            const other = 100 - sand - pollen - birdDroppings;
+            charts.dustType.updateSeries([sand, pollen, birdDroppings, other]);
+            updateTestStatus('Dust composition chart updated', 'success');
+        }
+        
+        function updateForecastChart() {
+            const forecast = [];
+            for (let i = 0; i < 7; i++) {
+                forecast.push(Math.floor(Math.random() * 50) + 20);
+            }
+            charts.forecast.updateSeries([{ name: 'Predicted Dust', data: forecast }]);
+            updateTestStatus('Forecast chart updated', 'success');
+        }
+        
+        function updateTrendChart() {
+            const dates = [];
+            const values = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                dates.push(date.toLocaleDateString());
+                values.push(Math.floor(Math.random() * 60) + 20);
+            }
+            charts.trend.updateOptions({
+                xaxis: { categories: dates },
+                series: [{ name: 'Dust Level', data: values }]
+            });
+            updateTestStatus('Trend chart updated', 'success');
+        }
+        
+        function loadEnvironmentalData() {
+            fetch('/get_environmental_data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ history: [] })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('carbonSaved').textContent = data.carbon_saved + ' kg';
+                document.getElementById('energySaved').textContent = data.energy_saved + ' kWh';
+                document.getElementById('moneySaved').textContent = '$' + data.money_saved;
+                document.getElementById('envScore').textContent = data.environmental_score + '%';
+                updateTestStatus('Environmental data loaded successfully!', 'success');
+            })
+            .catch(error => {
+                updateTestStatus('Error loading environmental data: ' + error.message, 'error');
+            });
+        }
+        
+        function loadFinancialData() {
+            fetch('/get_financial_data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ history: [] })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('annualSavings').textContent = '$' + data.annual_savings;
+                document.getElementById('roi').textContent = data.roi + '%';
+                document.getElementById('paybackPeriod').textContent = data.payback_period;
+                document.getElementById('totalCost').textContent = '$' + data.total_cost;
+                updateTestStatus('Financial data loaded successfully!', 'success');
+            })
+            .catch(error => {
+                updateTestStatus('Error loading financial data: ' + error.message, 'error');
+            });
+        }
+        
+        function testAllCharts() {
+            updateGaugeChart();
+            updatePowerChart();
+            updateDustinessChart();
+            updateDustTypeChart();
+            updateForecastChart();
+            updateTrendChart();
+            loadEnvironmentalData();
+            loadFinancialData();
+            updateTestStatus('All charts and data updated with sample values!', 'success');
+        }
+        
+        function testRealData() {
+            // Simulate a real analysis result
+            const dustiness = Math.floor(Math.random() * 80) + 10;
+            
+            // Update all charts with the same dust level
+            charts.gauge.updateSeries([dustiness]);
+            charts.power.updateSeries([100 - dustiness]);
+            charts.dustiness.updateSeries([
+                { name: 'Dust Level', data: [dustiness] },
+                { name: 'Power Potential', data: [100 - dustiness] }
+            ]);
+            
+            // Update other charts
+            updateDustTypeChart();
+            updateForecastChart();
+            updateTrendChart();
+            
+            // Load real API data
+            loadEnvironmentalData();
+            loadFinancialData();
+            
+            updateTestStatus(`Real data test completed with ${dustiness}% dust level`, 'success');
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTestStatus('Initializing charts...', 'info');
+            setTimeout(initializeCharts, 500);
+        });
+    </script>
+</body>
+</html> 
